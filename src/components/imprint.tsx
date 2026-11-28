@@ -1,52 +1,127 @@
-import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
+import { CONTACT_EMAIL, OPERATOR } from '../data/contact'
+import { LegalPage } from './LegalPage'
+
+const Address = ({ country }: { country: string }) => (
+  <address>
+    {OPERATOR.name}
+    <br />
+    {OPERATOR.street}
+    <br />
+    {OPERATOR.city}
+    <br />
+    {country}
+  </address>
+)
+
+const Email = () => <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+
+const LICENSE_URL = 'https://github.com/tomdevtech/Project-Website/blob/main/LICENSE'
+
+function ImprintDe() {
+  return (
+    <>
+      <h2>Angaben gemäß § 5 DDG und § 18 Abs. 1 MStV</h2>
+      <Address country={OPERATOR.countryDe} />
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <Email />
+      </p>
+
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p>{OPERATOR.name}, Anschrift wie oben.</p>
+
+      <h2>Zweck der Website</h2>
+      <p>
+        Diese Website stellt meine Softwareprojekte vor. Ich biete über sie keine Waren oder Dienstleistungen an.
+      </p>
+
+      <h2>Haftung für Inhalte</h2>
+      <p>
+        Für eigene Inhalte auf dieser Website bin ich nach den allgemeinen Gesetzen verantwortlich. Ich erstelle sie
+        sorgfältig, kann für Richtigkeit, Vollständigkeit und Aktualität aber keine Gewähr übernehmen.
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Diese Website enthält Links zu Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese Inhalte
+        ist der jeweilige Anbieter verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar.
+        Werden mir Rechtsverletzungen bekannt, entferne ich den betreffenden Link umgehend.
+      </p>
+
+      <h2>Urheberrecht</h2>
+      <p>
+        Texte auf dieser Website unterliegen dem deutschen Urheberrecht. Der Quellcode der Website ist unter der{' '}
+        <a href={LICENSE_URL} target="_blank" rel="noreferrer">
+          MIT-Lizenz
+        </a>{' '}
+        veröffentlicht. Die verlinkten Projekte stehen unter den Lizenzen, die im jeweiligen Repository angegeben sind.
+      </p>
+
+      <p>
+        Informationen zum Umgang mit Ihren Daten finden Sie in der <Link to="/dataSec">Datenschutzerklärung</Link>.
+      </p>
+    </>
+  )
+}
+
+function ImprintEn() {
+  return (
+    <>
+      <p>
+        <em>
+          This is a translation for convenience. The German version is legally binding.
+        </em>
+      </p>
+
+      <h2>Information pursuant to § 5 DDG and § 18 (1) MStV</h2>
+      <Address country={OPERATOR.countryEn} />
+
+      <h2>Contact</h2>
+      <p>
+        Email: <Email />
+      </p>
+
+      <h2>Responsible for content</h2>
+      <p>{OPERATOR.name}, address as above.</p>
+
+      <h2>Purpose of this website</h2>
+      <p>This website presents my software projects. I do not offer goods or services through it.</p>
+
+      <h2>Liability for content</h2>
+      <p>
+        I am responsible for my own content on this website under general law. I prepare it carefully but cannot
+        guarantee that it is correct, complete or up to date.
+      </p>
+
+      <h2>Liability for links</h2>
+      <p>
+        This website links to third-party websites whose content I cannot control. The respective provider is
+        responsible for that content. No legal violations were apparent at the time of linking. If I become aware of
+        any, I will remove the link promptly.
+      </p>
+
+      <h2>Copyright</h2>
+      <p>
+        Texts on this website are protected by German copyright law. The website's source code is published under the{' '}
+        <a href={LICENSE_URL} target="_blank" rel="noreferrer">
+          MIT License
+        </a>
+        . The linked projects are licensed as stated in their repositories.
+      </p>
+
+      <p>
+        For information on how your data is handled, see the <Link to="/dataSec">privacy policy</Link>.
+      </p>
+    </>
+  )
+}
 
 export function ImPrint() {
   const { language } = useLanguage()
-  useEffect(() => { window.scrollTo(0, 0) }, [])
   const de = language === 'de'
 
-  return (
-    <div className="min-h-screen bg-bg">
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none"
-        style={{ background:'radial-gradient(ellipse at 50% 0%, rgba(123,108,255,0.07), transparent 70%)' }} />
-      <div className="relative z-10 max-w-2xl mx-auto px-5 sm:px-8 py-24 md:py-32">
-        <Link to="/" className="inline-flex items-center gap-2 text-white/35 hover:text-white text-sm mb-12 no-underline transition-colors group">
-          <svg width="16" height="16" fill="none" className="group-hover:-translate-x-0.5 transition-transform">
-            <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          {de ? 'Zurück zur Startseite' : 'Back to homepage'}
-        </Link>
-        <div className="mb-12">
-          <p className="text-xs tracking-[0.15em] uppercase text-accent font-semibold mb-3">Legal</p>
-          <h1 className="font-display font-extrabold text-4xl md:text-5xl tracking-[-0.03em] text-white">
-            {de ? 'Impressum' : 'Legal Notice'}
-          </h1>
-        </div>
-        <div className="rounded-2xl p-8 space-y-8" style={{ background:'#1c1c26', border:'1px solid var(--border)' }}>
-          <div>
-            <h2 className="font-display font-bold text-lg text-white mb-3">{de ? 'Angaben gemäß § 5 TMG' : 'Information according to § 5 TMG'}</h2>
-            <p className="text-white/55 font-light leading-relaxed">Tom Helling<br/>Queiser Straße 11<br/>06188 Landsberg<br/>Deutschland</p>
-          </div>
-          <div style={{ borderTop:'1px solid var(--border)', paddingTop:'2rem' }}>
-            <h2 className="font-display font-bold text-lg text-white mb-3">{de ? 'Kontakt' : 'Contact'}</h2>
-            <p className="text-white/55 font-light leading-relaxed">E-Mail: <a href="mailto:TomHelling.DevTech@gmail.com" className="text-accent-2 hover:text-white transition-colors">TomHelling.DevTech@gmail.com</a></p>
-          </div>
-          <div style={{ borderTop:'1px solid var(--border)', paddingTop:'2rem' }}>
-            <h2 className="font-display font-bold text-lg text-white mb-3">{de ? 'Hinweis' : 'Note'}</h2>
-            <p className="text-white/55 font-light leading-relaxed">{de ? 'Dies ist eine rein private Website ohne kommerziellen Zweck.' : 'This is a purely private website without commercial purpose.'}</p>
-          </div>
-          <div style={{ borderTop:'1px solid var(--border)', paddingTop:'2rem' }}>
-            <h2 className="font-display font-bold text-lg text-white mb-3">{de ? 'Haftung für Inhalte' : 'Liability for Content'}</h2>
-            <p className="text-white/55 font-light leading-relaxed">{de ? 'Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Als Diensteanbieter bin ich gemäß § 7 Abs.1 TMG für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich.' : 'The contents of this website have been created with the utmost care. As a service provider, I am responsible for my own content in accordance with general laws per § 7 TMG.'}</p>
-          </div>
-          <div style={{ borderTop:'1px solid var(--border)', paddingTop:'2rem' }}>
-            <h2 className="font-display font-bold text-lg text-white mb-3">{de ? 'Urheberrecht' : 'Copyright'}</h2>
-            <p className="text-white/55 font-light leading-relaxed">{de ? 'Die durch den Seitenbetreiber erstellten Inhalte unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung bedürfen der schriftlichen Zustimmung des Autors.' : 'The content created by the site operator is subject to German copyright law. Reproduction, editing and distribution require the written consent of the author.'}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+  return <LegalPage title={de ? 'Impressum' : 'Legal notice'}>{de ? <ImprintDe /> : <ImprintEn />}</LegalPage>
 }

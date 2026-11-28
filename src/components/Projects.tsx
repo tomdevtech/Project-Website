@@ -1,71 +1,28 @@
-import React, { useState, useRef, useCallback, useEffect } from "react";
-import { useReveal } from "../hooks/useReveal";
+import React, { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import { useLanguage } from "../context/LanguageContext";
-import { translations } from "../translations/translations";
+import { PROJECTS, TAG_LABELS, type Project } from "../data/projects";
+import { ArrowIcon } from "./icons";
 
-/* ── Types ─────────────────────────────────────────────────── */
-interface Tag {
-  label: string;
-  bg: string;
-  color: string;
-}
-
-interface ProjectDef {
-  id: string;
-  icon: string;
-  tags: Tag[];
-  href: string;
-}
-
-/* ── Tag palette ────────────────────────────────────────────── */
-const T = {
-  react: { label: "React", bg: "rgba(45,212,191,0.1)", color: "#2dd4bf" },
-  ts: { label: "TypeScript", bg: "rgba(47,181,232,0.12)", color: "#65ccf0" },
-  py: { label: "Python", bg: "rgba(251,191,36,0.1)", color: "#fbbf24" },
-  vite: { label: "Vite", bg: "rgba(148,163,184,0.1)", color: "#94a3b8" },
-  tailwind: {
-    label: "Tailwind",
-    bg: "rgba(45,212,191,0.08)",
-    color: "#2dd4bf",
+const TEXT = {
+  de: {
+    title: "Projekte",
+    allRepos: "Alle Repositories auf GitHub",
+    carousel: "Projekte",
+    prev: "Vorheriges Projekt",
+    next: "Nächstes Projekt",
+    position: (n: number, total: number, title: string) => `Projekt ${n} von ${total}: ${title}`,
+    open: "Auf GitHub ansehen",
   },
-  ai: { label: "AI", bg: "rgba(167,139,250,0.12)", color: "#a78bfa" },
-  docker: { label: "Docker", bg: "rgba(96,165,250,0.1)", color: "#60a5fa" },
-  al: { label: "AL/BC", bg: "rgba(199,146,234,0.1)", color: "#c792ea" },
+  en: {
+    title: "Projects",
+    allRepos: "All repositories on GitHub",
+    carousel: "Projects",
+    prev: "Previous project",
+    next: "Next project",
+    position: (n: number, total: number, title: string) => `Project ${n} of ${total}: ${title}`,
+    open: "View on GitHub",
+  },
 };
-
-/* ── Projects ──────────────────────────────────────────────── */
-const PROJECTS: ProjectDef[] = [
-  {
-    id: "Docdrift",
-    icon: "ℹ️",
-    tags: [T.py, T.ai],
-    href: "https://github.com/tomdevtech/docdrift",
-  },
-  {
-    id: "scrapeAgent",
-    icon: "🤖",
-    tags: [T.py, T.ai],
-    href: "https://github.com/tomdevtech/Agentic-Scraper",
-  },
-  {
-    id: "website",
-    icon: "🌐",
-    tags: [T.react, T.ts, T.tailwind, T.vite],
-    href: "https://github.com/tomdevtech/Project-Website",
-  },
-  {
-    id: "aiAgentForBC",
-    icon: "🏢",
-    tags: [T.al, T.ai],
-    href: "https://github.com/tomdevtech/AI-Agent-For-BC",
-  },
-  {
-    id: "customAIAgent",
-    icon: "🧠",
-    tags: [T.py, T.ai, T.docker],
-    href: "https://github.com/tomdevtech/Custom-AI-Agent",
-  },
-];
 
 const LOOP_SETS = 7;
 const GAP = 20;
@@ -77,150 +34,83 @@ const SWIPE_VELOCITY_THRESHOLD = 0.35;
 /* ── Helpers ───────────────────────────────────────────────── */
 function ArrowBtn({
   dir,
+  label,
   onClick,
 }: {
   dir: "left" | "right";
+  label: string;
   onClick: () => void;
 }) {
   return (
     <button
       onClick={onClick}
       type="button"
-      className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border transition-all duration-200 hover:border-accent/50 hover:bg-accent/10 active:scale-95"
-      style={{
-        background: "rgba(255,255,255,0.03)",
-        borderColor: "var(--border2)",
-      }}
-      aria-label={dir === "left" ? "Previous" : "Next"}
+      aria-label={label}
+      className="flex h-11 w-11 items-center justify-center rounded-sm border border-line-strong text-fg-muted transition-colors hover:border-fg-subtle hover:bg-surface hover:text-fg"
     >
-      <svg width="16" height="16" fill="none">
-        <path
-          d={dir === "left" ? "M10 3L5 8l5 5" : "M6 3l5 5-5 5"}
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <ArrowIcon dir={dir} />
     </button>
   );
 }
 
 function ProjectCard({
-  def,
-  title,
-  description,
+  project,
   active,
+  openLabel,
+  onSelect,
   onDragStart,
 }: {
-  def: ProjectDef;
-  title: string;
-  description: string;
+  project: Project;
   active: boolean;
+  openLabel: string;
+  onSelect: () => void;
   onDragStart?: React.DragEventHandler<HTMLAnchorElement>;
 }) {
-  const onMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-
-    e.currentTarget.style.setProperty(
-      "--mx",
-      (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%",
-    );
-    e.currentTarget.style.setProperty(
-      "--my",
-      (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%",
-    );
-  };
+  const { language } = useLanguage();
+  const { title, description } = project.text[language];
 
   return (
     <a
-      href={active ? def.href : undefined}
-      target={active ? "_blank" : undefined}
-      rel={active ? "noreferrer" : undefined}
+      href={project.href}
+      target="_blank"
+      rel="noreferrer"
       draggable={false}
       onDragStart={onDragStart}
       onClick={(e) => {
-        if (!active) e.preventDefault();
+        // Side cards are not links: a click brings them to the centre instead.
+        if (!active) {
+          e.preventDefault();
+          onSelect();
+        }
       }}
       tabIndex={active ? 0 : -1}
-      aria-disabled={!active}
-      onMouseMove={onMove}
-      className="group relative flex flex-col h-full rounded-2xl p-6 sm:p-8 overflow-hidden no-underline transition-all duration-500"
-      style={{
-        background: active ? "#002540" : "#001524",
-        border: `1px solid ${
-          active ? "rgba(47,181,232,0.3)" : "var(--border)"
-        }`,
-        boxShadow: active
-          ? "0 0 0 1px rgba(47,181,232,0.1), 0 20px 60px rgba(0,0,0,0.5)"
-          : "none",
-        opacity: active ? 1 : 0.55,
-        transform: active ? "scale(1)" : "scale(0.97)",
-        pointerEvents: "auto",
-        cursor: "default",
-      }}
+      className={`group flex h-full flex-col rounded-md border p-6 sm:p-7 transition-[opacity,border-color,background-color] duration-300 ${
+        active
+          ? "border-line-strong bg-surface cursor-pointer hover:border-accent"
+          : "border-line bg-bg-alt opacity-50 cursor-default"
+      }`}
     >
-      {active && (
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none rounded-2xl"
-          style={{
-            background:
-              "radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(47,181,232,0.07), transparent 55%)",
-          }}
-        />
-      )}
+      <p className="mb-3 font-mono text-[0.8125rem] text-fg-subtle">{project.repo}</p>
 
-      <div className="flex items-start justify-between mb-6">
-        <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
-          style={{
-            background: "rgba(47,181,232,0.1)",
-            border: "1px solid rgba(47,181,232,0.2)",
-          }}
-        >
-          {def.icon}
-        </div>
+      <h3 className="mb-3 text-lg font-semibold leading-snug text-fg">{title}</h3>
 
-        <span className="text-white/20 group-hover:text-accent-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 text-lg mt-1">
-          ↗
-        </span>
-      </div>
+      <p className="mb-6 flex-1 leading-relaxed text-fg-muted">{description}</p>
 
-      <h3
-        className="font-display font-bold text-white tracking-[-0.02em] mb-3 leading-tight"
-        style={{ fontSize: "clamp(1rem,2vw,1.15rem)" }}
-      >
-        {title}
-      </h3>
-
-      <p
-        className="text-white/40 text-[0.84rem] leading-[1.7] mb-6 flex-1"
-        style={{ fontWeight: 300 }}
-      >
-        {description}
-      </p>
-
-      <div className="flex flex-wrap gap-1.5 mt-auto">
-        {def.tags.map((tag) => (
-          <span
-            key={tag.label}
-            className="text-[0.68rem] font-semibold tracking-[0.05em] uppercase px-2.5 py-1 rounded-md"
-            style={{ background: tag.bg, color: tag.color }}
-          >
-            {tag.label}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <ul className="flex flex-wrap gap-1.5" aria-label="Tags">
+          {project.tags.map((tag) => (
+            <li key={tag} className="chip">
+              {TAG_LABELS[tag]}
+            </li>
+          ))}
+        </ul>
+        {active && (
+          <span className="inline-flex items-center gap-1 text-[0.875rem] text-accent group-hover:underline underline-offset-3">
+            {openLabel}
+            <ArrowIcon dir="up-right" size={14} />
           </span>
-        ))}
+        )}
       </div>
-
-      {active && (
-        <div
-          className="absolute bottom-0 left-8 right-8 h-px"
-          style={{
-            background:
-              "linear-gradient(90deg,transparent,rgba(47,181,232,0.5),transparent)",
-          }}
-        />
-      )}
     </a>
   );
 }
@@ -228,10 +118,7 @@ function ProjectCard({
 /* ── Component ─────────────────────────────────────────────── */
 export function Projects() {
   const { language } = useLanguage();
-  const t = translations[language];
-
-  const headerRef = useReveal<HTMLDivElement>();
-  const carouselRef = useReveal<HTMLDivElement>();
+  const t = TEXT[language];
 
   const total = PROJECTS.length;
   const middleSetIndex = Math.floor(LOOP_SETS / 2);
@@ -409,7 +296,9 @@ export function Projects() {
     [jumpWithoutAnimation, normalizePosition],
   );
 
-  useEffect(() => {
+  // Layout effect: position the track before the first paint, so the carousel
+  // does not visibly jump or fade on load.
+  useLayoutEffect(() => {
     measure();
 
     const initialPosition =
@@ -429,16 +318,6 @@ export function Projects() {
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [goToLogicalIndex, measure]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [next, prev]);
 
   const endDrag = useCallback(() => {
     const wasDragging = isDragging.current;
@@ -622,7 +501,7 @@ export function Projects() {
   }, [animateToPosition]);
 
   const onWheel = useCallback(
-    (e: React.WheelEvent<HTMLDivElement>) => {
+    (e: WheelEvent) => {
       if (isPointerDown.current) return;
 
       const absX = Math.abs(e.deltaX);
@@ -657,6 +536,15 @@ export function Projects() {
     [applyPosition, snapToNearestCard],
   );
 
+  // Native listener: React registers wheel handlers as passive, which would
+  // make preventDefault() a no-op and log an error.
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [onWheel]);
+
   useEffect(() => {
     return () => {
       if (wheelSnapTimeoutRef.current !== null) {
@@ -665,63 +553,58 @@ export function Projects() {
     };
   }, []);
 
+  // Only one card – the one in the centre of the viewport – is interactive.
+  const centerIndex =
+    Math.round(position / stepRef.current) + middleOffsetRef.current;
+  const centerProject = PROJECTS[active];
+
+  const onCarouselKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    }
+  };
+
+  if (total === 0) return null;
+
   return (
-    <section id="projects" className="py-20 md:py-32 bg-bg-2 overflow-hidden">
-      <style>{`
-        .proj-card { flex: 0 0 100%; }
-        @media (min-width: 1024px) {
-          .proj-card { flex: 0 0 calc((100% - 40px) / 3); }
-        }
-      `}</style>
-
-      <div
-        ref={headerRef}
-        className="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 px-5 sm:px-8 md:px-14 lg:px-24 max-w-5xl mx-auto gap-5"
-      >
-        <div>
-          <p
-            className="text-[0.7rem] tracking-[0.18em] uppercase font-semibold mb-4"
-            style={{ color: "var(--accent)" }}
-          >
-            {language === "de" ? "Projekte" : "Projects"}
-          </p>
-
-          <h2
-            className="font-display font-bold tracking-[-0.025em] leading-[1.1] text-white"
-            style={{ fontSize: "clamp(1.8rem,3.5vw,2.6rem)" }}
-          >
-            {language === "de" ? "Was ich gebaut habe." : "What I've built."}
-          </h2>
-        </div>
-
+    <section id="projects" className="section overflow-hidden border-y border-line bg-bg-alt">
+      <div className="page-container mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 className="section-title">{t.title}</h2>
         <a
-          href="https://github.com/tomdevtech"
+          href="https://github.com/tomdevtech?tab=repositories"
           target="_blank"
           rel="noreferrer"
-          className="btn-ghost self-start sm:self-auto"
-          style={{ fontSize: "0.82rem", padding: "0.55rem 1.1rem" }}
+          className="text-link inline-flex items-center gap-1 self-start sm:self-auto"
         >
-          {language === "de" ? "Alle meine Repos ↗" : "All of my repos ↗"}
+          {t.allRepos}
+          <ArrowIcon dir="up-right" size={14} />
         </a>
       </div>
 
       <div
-        ref={carouselRef}
-        className="reveal px-5 sm:px-8 md:px-14 lg:px-24 max-w-5xl mx-auto"
+        className="page-container"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={t.carousel}
+        onKeyDown={onCarouselKeyDown}
       >
         <div
           ref={viewportRef}
-          className="overflow-hidden select-none touch-pan-y"
+          className="overflow-hidden select-none"
           style={{
             cursor: isDragging.current ? "grabbing" : "grab",
             touchAction: "pan-y pinch-zoom",
           }}
           onPointerDown={onPointerDown}
-          onWheel={onWheel}
         >
           <div
             ref={trackRef}
-            className="flex gap-5 pb-2"
+            className="flex gap-5 py-1"
             style={{
               transform: `translate3d(${-position}px, 0, 0)`,
               transition: isAnimating
@@ -732,24 +615,24 @@ export function Projects() {
             onTransitionEnd={handleTransitionEnd}
             onClick={onTrackClick}
           >
-            {loopProjects.map((def, i) => {
-              const logicalIndex = ((i % total) + total) % total;
-              const proj = t.projects[def.id as keyof typeof t.projects];
-              if (!proj) return null;
-
+            {loopProjects.map((project, i) => {
+              const isCenter = i === centerIndex;
               return (
                 <div
-                  key={`${def.id}-${i}`}
+                  key={`${project.repo}-${i}`}
                   className="proj-card"
-                  style={{
-                    minHeight: "280px",
-                  }}
+                  aria-hidden={!isCenter}
                 >
                   <ProjectCard
-                    def={def}
-                    title={proj.title}
-                    description={proj.description}
-                    active={logicalIndex === active}
+                    project={project}
+                    active={isCenter}
+                    openLabel={t.open}
+                    onSelect={() => {
+                      if (didDrag.current) return;
+                      animateToPosition(
+                        (i - middleOffsetRef.current) * stepRef.current,
+                      );
+                    }}
                     onDragStart={onCardDragStart}
                   />
                 </div>
@@ -758,17 +641,17 @@ export function Projects() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-3 mt-8">
-          <span className="text-white/25 text-xs font-mono tabular-nums">
-            {String(active + 1).padStart(2, "0")} /{" "}
-            {String(total).padStart(2, "0")}
+        <div className="mt-8 flex items-center justify-center gap-4">
+          <ArrowBtn dir="left" label={t.prev} onClick={prev} />
+          <span className="min-w-18 text-center font-mono text-[0.875rem] tabular-nums text-fg-subtle">
+            {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </span>
-
-          <div className="flex items-center justify-center gap-3">
-            <ArrowBtn dir="left" onClick={prev} />
-            <ArrowBtn dir="right" onClick={next} />
-          </div>
+          <ArrowBtn dir="right" label={t.next} onClick={next} />
         </div>
+
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          {t.position(active + 1, total, centerProject.text[language].title)}
+        </p>
       </div>
     </section>
   );

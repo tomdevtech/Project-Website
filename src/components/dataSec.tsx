@@ -1,311 +1,358 @@
-import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
+import { CONTACT_EMAIL, OPERATOR } from '../data/contact'
+import { LegalPage } from './LegalPage'
 
-interface Section { titleDe: string; titleEn: string; contentDe: string; contentEn: string }
+const UPDATED = { de: 'Stand: 28. November 2026', en: 'Last updated: 28 November 2026' }
 
-const SECTIONS: Section[] = [
-  {
-    titleDe: 'Einleitung und Überblick',
-    titleEn: 'Introduction and Overview',
-    contentDe: `Wir haben diese Datenschutzerklärung  verfasst, um Ihnen gemäß den Vorgaben der Datenschutz-Grundverordnung (EU) 2016/679 und anwendbaren nationalen Gesetzen zu erklären, welche personenbezogenen Daten wir als Verantwortlicher – und die von uns beauftragten Auftragsverarbeiter (z.B. Anbieter) – verarbeiten, zukünftig verarbeiten werden und welche rechtmäßigen Möglichkeiten Sie haben. Die verwendeten Begriffe sind geschlechtsneutral zu verstehen.
-Kurz gesagt: Wir informieren Sie umfassend über Daten, die wir über Sie verarbeiten.
+const ext = (href: string, label?: string) => (
+  <a href={href} target="_blank" rel="noreferrer">
+    {label ?? href.replace(/^https:\/\//, '')}
+  </a>
+)
 
-Diese Datenschutzerklärung soll Ihnen die wichtigsten Dinge so einfach und transparent wie möglich beschreiben. Soweit es der Transparenz dienlich ist, werden technische Begriffe leserfreundlich erklärt, Links zu weiterführenden Informationen geboten und Grafiken zum Einsatz gebracht. Wir informieren damit in klarer und einfacher Sprache, dass wir im Rahmen unserer Geschäftstätigkeiten nur dann personenbezogene Daten verarbeiten, wenn eine entsprechende gesetzliche Grundlage gegeben ist.
+const Email = () => <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 
-Wenn Sie Fragen haben, möchten wir Sie bitten, die unten oder im Impressum aufgeführte verantwortliche Stelle zu kontaktieren, bestehende Links zu verfolgen und weitere Informationen auf Drittseiten nachzulesen.`,
-    contentEn: `We have written this privacy policy to explain to you, in accordance with the requirements of the General Data Protection Regulation (EU) 2016/679 and applicable national laws, what personal data (short data) we as the controller - and the processors commissioned by us (e.g. providers) - process, will process in the future and what lawful options you have. The terms used are to be understood as gender-neutral.
-In short: We inform you comprehensively about data that we process about you.
+const LINKS = {
+  githubPrivacy: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+  githubPages: 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages',
+  namecheapPrivacy: 'https://www.namecheap.com/legal/general/privacy-policy/',
+  googlePrivacy: 'https://policies.google.com/privacy',
+  dpf: 'https://www.dataprivacyframework.gov/list',
+  authority: 'https://datenschutz.sachsen-anhalt.de',
+}
 
-This privacy policy is intended to describe the most important things to you as simply and transparently as possible. As far as it is conducive to transparency, technical terms are explained in a reader-friendly way, links to further information are provided and graphics are used. We inform you in clear and simple language that we only process personal data in the course of our business activities if there is a corresponding legal basis.
+function PrivacyDe() {
+  return (
+    <>
+      <h2>Auf einen Blick</h2>
+      <ul>
+        <li>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge.</li>
+        <li>Es werden keine Schriftarten, Skripte oder sonstigen Inhalte von fremden Servern geladen.</li>
+        <li>Es gibt keine Formulare und keine Benutzerkonten.</li>
+        <li>
+          Personenbezogene Daten werden nur beim Hosting (technisch notwendige Zugriffsdaten) und dann verarbeitet,
+          wenn Sie mir eine E-Mail schreiben.
+        </li>
+      </ul>
 
-If you still have questions, we would like to ask you to contact the responsible office listed below or in the imprint, follow the existing links and look at further information on third-party sites.`,
-  },
-  {
-    titleDe: 'Verantwortlicher',
-    titleEn: 'Controller',
-    contentDe: `Der Verantwortliche für die Datenverarbeitung ist:
-Tom Helling
-E-Mail: TomHelling.DevTech@gmail.com`,
-    contentEn: `The controller for data processing is:
-Tom Helling
-E-Mail: TomHelling.DevTech@gmail.com`,
-  },
-  {
-    titleDe: 'Geltungsbereich',
-    titleEn: 'Scope',
-    contentDe: `Diese Datenschutzerklärung gilt für alle von uns im Unternehmen verarbeiteten personenbezogenen Daten und für alle personenbezogenen Daten, die von uns beauftragte Unternehmen (Auftragsverarbeiter) verarbeiten. Mit personenbezogenen Daten meinen wir Informationen im Sinne des Art. 4 Nr. 1 DSGVO wie zum Beispiel Name, E-Mail-Adresse und postalische Anschrift einer Person. Die Verarbeitung personenbezogener Daten sorgt dafür, dass wir unsere Leistungen und Produkte anbieten und abrechnen können, sei es online oder offline.
+      <h2>1. Verantwortlicher</h2>
+      <address>
+        {OPERATOR.name}
+        <br />
+        {OPERATOR.street}
+        <br />
+        {OPERATOR.city}
+        <br />
+        {OPERATOR.countryDe}
+        <br />
+        E-Mail: <Email />
+      </address>
+      <p>Einen Datenschutzbeauftragten habe ich nicht benannt, da hierzu keine Pflicht besteht.</p>
 
-Der Geltungsbereich dieser Datenschutzerklärung umfasst:
-• alle Onlineauftritte (Websites, Onlineshops), die wir betreiben
-• Social-Media-Auftritte und E-Mail-Kommunikation
-• mobile Apps für Smartphones und andere Geräte
+      <h2>2. Hosting über GitHub Pages</h2>
+      <p>
+        Diese Website wird über GitHub Pages bereitgestellt. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr.
+        Street, San Francisco, CA 94107, USA.
+      </p>
+      <p>
+        Beim Aufruf der Website überträgt Ihr Browser automatisch technische Daten an die Server von GitHub. Dazu
+        gehören insbesondere:
+      </p>
+      <ul>
+        <li>IP-Adresse</li>
+        <li>Datum und Uhrzeit des Zugriffs</li>
+        <li>aufgerufene Adresse (URL) und übertragene Datenmenge</li>
+        <li>Adresse der zuvor besuchten Seite (Referrer), sofern Ihr Browser sie sendet</li>
+        <li>Browser und Betriebssystem (User-Agent)</li>
+      </ul>
+      <p>
+        Diese Daten sind nötig, um die Website auszuliefern und den Betrieb gegen Angriffe abzusichern. Nach eigenen
+        Angaben speichert GitHub die IP-Adressen von Besuchern zu Sicherheitszwecken ({ext(LINKS.githubPages, 'GitHub-Dokumentation')}).
+        Ich selbst habe keinen Zugriff auf diese Protokolle und führe sie nicht mit anderen Daten zusammen.
+      </p>
+      <p>
+        <strong>Rechtsgrundlage</strong> ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer
+        sicheren und zuverlässigen Bereitstellung der Website.
+      </p>
+      <p>
+        <strong>Übermittlung in die USA:</strong> GitHub verarbeitet Daten auch in den USA. GitHub, Inc. ist nach dem
+        EU-US Data Privacy Framework zertifiziert ({ext(LINKS.dpf, 'Liste der zertifizierten Unternehmen')}). Für
+        zertifizierte Unternehmen besteht ein Angemessenheitsbeschluss der EU-Kommission vom 10. Juli 2023 (Art. 45
+        DSGVO).
+      </p>
+      <p>
+        <strong>Speicherdauer:</strong> Wie lange GitHub die Zugriffsdaten speichert, legt GitHub fest. Weitere
+        Informationen: {ext(LINKS.githubPrivacy, 'Datenschutzerklärung von GitHub')}.
+      </p>
 
-Kurz gesagt: Die Datenschutzerklärung gilt für alle Bereiche, in denen personenbezogene Daten im Unternehmen über die genannten Kanäle strukturiert verarbeitet werden. Sollten wir außerhalb dieser Kanäle Rechtsbeziehungen mit Ihnen eingehen, werden wir Sie gegebenenfalls gesondert informieren.`,
-    contentEn: `This privacy policy applies to all personal data processed by us in the company and to all personal data processed by companies (processors) commissioned by us. By personal data, we mean information within the meaning of Art. 4 No. 1 GDPR such as a person's name, email address and postal address. The processing of personal data ensures that we can offer and bill our services and products, whether online or offline.
+      <h2>3. Domain und DNS über Namecheap</h2>
+      <p>
+        Die Domain tom-devtech.com ist bei Namecheap, Inc., Phoenix, Arizona, USA registriert. Namecheap betreibt
+        auch die Nameserver, die die Domain in die Serveradresse von GitHub übersetzen. Bei dieser Namensauflösung
+        erhält Namecheap in der Regel nur die IP-Adresse des DNS-Servers, den Ihr Gerät verwendet (meist der Ihres
+        Internetanbieters), nicht Ihre eigene.
+      </p>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist die Erreichbarkeit der
+        Website unter einer eigenen Domain. Weitere Informationen:{' '}
+        {ext(LINKS.namecheapPrivacy, 'Datenschutzerklärung von Namecheap')}.
+      </p>
 
-The scope of this privacy policy includes:
-• all online presences (websites, online shops) that we operate
-• Social media presences and email communication
-• mobile apps for smartphones and other devices
+      <h2>4. Speicherung der Spracheinstellung</h2>
+      <p>
+        Wenn Sie die Sprache umschalten, speichert die Website Ihre Wahl („de“ oder „en“) im lokalen Speicher Ihres
+        Browsers (Local Storage) unter dem Schlüssel „language“. Der Wert verlässt Ihr Gerät nicht und wird nicht an
+        mich oder Dritte übertragen. Sie können ihn jederzeit über die Einstellungen Ihres Browsers löschen.
+      </p>
+      <p>
+        Die Speicherung ist für die von Ihnen gewünschte Funktion unbedingt erforderlich und daher nach § 25 Abs. 2
+        Nr. 2 TDDDG ohne Einwilligung zulässig.
+      </p>
 
-In short: The privacy policy applies to all areas in which personal data is processed in a structured manner within the company via the channels mentioned. Should we enter into legal relationships with you outside of these channels, we will inform you separately if necessary.`,
-  },
-  {
-    titleDe: 'Rechtsgrundlagen',
-    titleEn: 'Legal Bases',
-    contentDe: `In der folgenden Datenschutzerklärung geben wir Ihnen transparente Informationen zu den rechtlichen Grundsätzen und Vorschriften, also den Rechtsgrundlagen der Datenschutz-Grundverordnung, die uns ermöglichen, personenbezogene Daten zu verarbeiten.
+      <h2>5. Kontakt per E-Mail</h2>
+      <p>
+        Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre E-Mail-Adresse, Ihren Namen, sofern Sie ihn angeben,
+        und den Inhalt Ihrer Nachricht, um Ihre Anfrage zu beantworten.
+      </p>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).
+        Geht es um ein mögliches Arbeits- oder Vertragsverhältnis, ist Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO.
+        Ich lösche die Nachrichten, wenn die Anfrage abschließend erledigt ist und keine gesetzlichen
+        Aufbewahrungspflichten bestehen.
+      </p>
+      <p>
+        Mein Postfach wird von Google bereitgestellt (für Nutzer in Europa: Google Ireland Limited, Gordon House,
+        Barrow Street, Dublin 4, Irland). E-Mails werden daher auf Servern von Google gespeichert, auch in den USA.
+        Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen:{' '}
+        {ext(LINKS.googlePrivacy, 'Datenschutzerklärung von Google')}.
+      </p>
 
-Wir verarbeiten Ihre Daten nur, wenn mindestens eine der folgenden Bedingungen zutrifft:
+      <h2>6. Links zu anderen Websites</h2>
+      <p>
+        Diese Website verlinkt auf GitHub, LinkedIn und Linktree. Daten werden an diese Anbieter erst übertragen, wenn Sie
+        einen Link anklicken. Ab dann gilt die Datenschutzerklärung des jeweiligen Anbieters.
+      </p>
 
-• Einwilligung (Artikel 6 Abs. 1 lit. a DSGVO): Sie haben uns Ihre Einwilligung gegeben, Daten für einen bestimmten Zweck zu verarbeiten. Ein Beispiel wäre die Speicherung Ihrer eingegebenen Daten eines Kontaktformulars.
-• Vertrag (Artikel 6 Abs. 1 lit. b DSGVO): Um einen Vertrag oder vorvertragliche Verpflichtungen mit Ihnen zu erfüllen, verarbeiten wir Ihre Daten. Zum Beispiel benötigen wir im Vorfeld persönliche Informationen, wenn wir einen Kaufvertrag mit Ihnen abschließen.
-• Rechtliche Verpflichtung (Artikel 6 Abs. 1 lit. c DSGVO): Wenn wir einer rechtlichen Verpflichtung unterliegen, verarbeiten wir Ihre Daten. Zum Beispiel sind wir gesetzlich dazu verpflichtet, Rechnungen für die Buchhaltung aufzuheben. Diese enthalten in der Regel personenbezogene Daten.
-• Berechtigte Interessen (Artikel 6 Abs. 1 lit. f DSGVO): Im Falle berechtigter Interessen, die Ihre Grundrechte nicht einschränken, behalten wir uns das Recht vor, personenbezogene Daten zu verarbeiten. Wir müssen zum Beispiel gewisse Daten verarbeiten, um unsere Website sicher und wirtschaftlich effizient betreiben zu können.
+      <h2>7. Ihre Rechte</h2>
+      <p>Sie haben gegenüber mir folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
+      <ul>
+        <li>Auskunft (Art. 15 DSGVO)</li>
+        <li>Berichtigung (Art. 16 DSGVO)</li>
+        <li>Löschung (Art. 17 DSGVO)</li>
+        <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+      </ul>
+      <p>
+        Für Anfragen genügt eine formlose E-Mail an <Email />.
+      </p>
 
-Zusätzlich zur EU-Verordnung gelten auch nationale Gesetze:
-• In Österreich ist dies das Bundesgesetz zum Schutz natürlicher Personen bei der Verarbeitung personenbezogener Daten (Datenschutzgesetz), kurz DSG.
-• In Deutschland gilt das Bundesdatenschutzgesetz, kurz BDSG.`,
-    contentEn: `In the following privacy policy, we provide you with transparent information about the legal principles and regulations, i.e., the legal bases of the General Data Protection Regulation, which enable us to process personal data.
+      <h3>Widerspruchsrecht (Art. 21 DSGVO)</h3>
+      <p>
+        <strong>
+          Soweit ich Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeite, können Sie aus Gründen, die sich
+          aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen diese Verarbeitung einlegen.
+        </strong>{' '}
+        Ich verarbeite die Daten dann nicht mehr, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen, die
+        Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von
+        Rechtsansprüchen.
+      </p>
 
-We only process your data if at least one of the following conditions applies:
+      <h3>Beschwerderecht (Art. 77 DSGVO)</h3>
+      <p>
+        Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem Mitgliedstaat Ihres
+        Aufenthaltsorts, Ihres Arbeitsplatzes oder des mutmaßlichen Verstoßes. Für mich zuständig ist:
+      </p>
+      <address>
+        Landesbeauftragte für den Datenschutz Sachsen-Anhalt
+        <br />
+        Otto-von-Guericke-Straße 34a
+        <br />
+        39104 Magdeburg
+        <br />
+        {ext(LINKS.authority)}
+      </address>
 
-• Consent (Article 6(1)(a) GDPR): You have given us your consent to process data for a specific purpose. An example would be the storage of your entered data from a contact form.
-• Contract (Article 6(1)(b) GDPR): To fulfill a contract or pre-contractual obligations with you, we process your data. For example, if we conclude a purchase contract with you, we need personal information in advance.
-• Legal Obligation (Article 6(1)(c) GDPR): If we are subject to a legal obligation, we process your data. For example, we are legally required to keep invoices for accounting purposes. These usually contain personal data.
-• Legitimate Interests (Article 6(1)(f) GDPR): In the case of legitimate interests that do not restrict your fundamental rights, we reserve the right to process personal data. For example, we need to process certain data to operate our website securely and economically efficiently.
+      <h2>8. Keine automatisierte Entscheidungsfindung</h2>
+      <p>
+        Es findet keine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO
+        statt. Sie sind weder gesetzlich noch vertraglich verpflichtet, mir personenbezogene Daten bereitzustellen.
+      </p>
 
-In addition to the EU regulation, national laws also apply:
-• In Austria, this is the Federal Act concerning the Protection of Personal Data (Data Protection Act), or DSG for short.
-• In Germany, the Federal Data Protection Act (Bundesdatenschutzgesetz, BDSG) applies.`,
-  },
-  {
-    titleDe: 'Speicherdauer',
-    titleEn: 'Storage Duration',
-    contentDe: `Dass wir personenbezogene Daten nur so lange speichern, wie es für die Bereitstellung unserer Dienstleistungen und Produkte unbedingt notwendig ist, gilt als allgemeines Kriterium für uns. Das bedeutet, dass wir personenbezogene Daten löschen, sobald der Grund für die Datenverarbeitung nicht mehr vorhanden ist. In einigen Fällen sind wir gesetzlich dazu verpflichtet, bestimmte Daten auch nach Wegfall des ursprünglichen Zwecks zu speichern, zum Beispiel zu Zwecken der Buchführung.
+      <p>
+        Angaben zum Anbieter finden Sie im <Link to="/imprint">Impressum</Link>.
+      </p>
+    </>
+  )
+}
 
-Sollten Sie die Löschung Ihrer Daten wünschen oder die Einwilligung zur Datenverarbeitung widerrufen, werden die Daten so rasch wie möglich und soweit keine Pflicht zur Speicherung besteht, gelöscht.`,
-    contentEn: `That we only store personal data for as long as is absolutely necessary for the provision of our services and products is a general criterion for us. This means that we delete personal data as soon as the reason for data processing no longer exists. In some cases, we are legally obliged to store certain data even after the original purpose has ceased to exist, for example for accounting purposes.
+function PrivacyEn() {
+  return (
+    <>
+      <p>
+        <em>This is a translation for convenience. The German version is legally binding.</em>
+      </p>
 
-If you request the deletion of your data or revoke consent for data processing, the data will be deleted as quickly as possible and if there is no obligation to store it.`,
-  },
-  {
-    titleDe: 'Rechte laut Datenschutz-Grundverordnung',
-    titleEn: 'Rights under the General Data Protection Regulation',
-    contentDe: `Gemäß Artikeln 13 und 14 DSGVO informieren wir Sie über folgende Rechte, die Ihnen zustehen, um eine faire und transparente Verarbeitung von Daten zu gewährleisten:
+      <h2>Summary</h2>
+      <ul>
+        <li>This website sets no cookies and uses no analytics or tracking tools.</li>
+        <li>No fonts, scripts or other content are loaded from third-party servers.</li>
+        <li>There are no forms and no user accounts.</li>
+        <li>
+          Personal data is only processed for hosting (technically necessary access data) and when you send me an
+          email.
+        </li>
+      </ul>
 
-• Recht auf Auskunft (Art. 15 DSGVO): Sie haben das Recht zu erfahren, ob wir Daten über Sie verarbeiten, für welchen Zweck, in welchen Kategorien, an wen sie weitergegeben werden, wie lange sie gespeichert werden und weitere Informationen.
-• Recht auf Berichtigung (Art. 16 DSGVO): Sie haben das Recht auf Berichtigung der Daten – wir müssen Daten richtigstellen, wenn Sie Fehler finden.
-• Recht auf Löschung (Art. 17 DSGVO): Sie haben das Recht auf Löschung ('Recht auf Vergessenwerden'), d.h. Sie können die Löschung Ihrer Daten verlangen.
-• Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO): Wir dürfen die Daten speichern, aber nicht weiter verwenden.
-• Recht auf Datenübertragbarkeit (Art. 20 DSGVO): Wir müssen Ihnen Ihre Daten auf Anfrage in einem gängigen Format bereitstellen.
-• Widerspruchsrecht (Art. 21 DSGVO): Sie können der Datenverarbeitung widersprechen. Basiert die Verarbeitung auf berechtigten Interessen oder öffentlichem Interesse, können Sie widersprechen. Bei Direktwerbung oder Profiling können Sie der Verarbeitung jederzeit widersprechen.
-• Recht, nicht automatisierten Entscheidungen unterworfen zu werden (Art. 22 DSGVO): Sie haben unter Umständen das Recht, nicht einer ausschließlich auf automatisierter Verarbeitung beruhenden Entscheidung unterworfen zu werden.
-• Recht auf Beschwerde (Art. 77 DSGVO): Sie haben das Recht, sich bei der Datenschutzbehörde zu beschweren, wenn Sie der Meinung sind, dass die Verarbeitung Ihrer Daten gegen die DSGVO verstößt.
+      <h2>1. Controller</h2>
+      <address>
+        {OPERATOR.name}
+        <br />
+        {OPERATOR.street}
+        <br />
+        {OPERATOR.city}
+        <br />
+        {OPERATOR.countryEn}
+        <br />
+        Email: <Email />
+      </address>
+      <p>I have not appointed a data protection officer, as there is no obligation to do so.</p>
 
-Kurz gesagt: Sie haben Rechte – zögern Sie nicht, die oben genannte verantwortliche Stelle zu kontaktieren!
+      <h2>2. Hosting on GitHub Pages</h2>
+      <p>
+        This website is served by GitHub Pages, provided by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San
+        Francisco, CA 94107, USA.
+      </p>
+      <p>When you open the website, your browser automatically sends technical data to GitHub's servers, in particular:</p>
+      <ul>
+        <li>IP address</li>
+        <li>date and time of access</li>
+        <li>requested address (URL) and amount of data transferred</li>
+        <li>address of the previously visited page (referrer), if your browser sends it</li>
+        <li>browser and operating system (user agent)</li>
+      </ul>
+      <p>
+        This data is needed to deliver the website and protect it against attacks. According to GitHub, visitor IP
+        addresses are stored for security purposes ({ext(LINKS.githubPages, 'GitHub documentation')}). I have no
+        access to these logs and do not combine them with other data.
+      </p>
+      <p>
+        <strong>Legal basis</strong> is Art. 6(1)(f) GDPR. My legitimate interest is providing the website securely
+        and reliably.
+      </p>
+      <p>
+        <strong>Transfer to the USA:</strong> GitHub also processes data in the USA. GitHub, Inc. is certified under
+        the EU-U.S. Data Privacy Framework ({ext(LINKS.dpf, 'list of certified organisations')}), which is covered by
+        the European Commission's adequacy decision of 10 July 2023 (Art. 45 GDPR).
+      </p>
+      <p>
+        <strong>Retention:</strong> GitHub decides how long access data is kept. More information:{' '}
+        {ext(LINKS.githubPrivacy, "GitHub's privacy statement")}.
+      </p>
 
-Zuständige Datenschutzbehörde für Sachsen-Anhalt:
-Landesbeauftragter für den Datenschutz: Albert Cohaus (V.i.A.)
-Anschrift: Leiterstraße 9, 39104 Magdeburg
-Telefon: 03 91/818 03-0
-E-Mail: poststelle@lfd.sachsen-anhalt.de
-Website: https://datenschutz.sachsen-anhalt.de/datenschutz-in-sachsen-anhalt/`,
-    contentEn: `According to Articles 13 and 14 GDPR, we inform you about the following rights you have to ensure fair and transparent processing of data:
+      <h2>3. Domain and DNS via Namecheap</h2>
+      <p>
+        The domain tom-devtech.com is registered with Namecheap, Inc., Phoenix, Arizona, USA, which also runs the
+        name servers that translate the domain into GitHub's server address. During this lookup Namecheap usually
+        only receives the IP address of the DNS resolver your device uses (typically your internet provider's), not
+        your own.
+      </p>
+      <p>
+        Legal basis is Art. 6(1)(f) GDPR; my legitimate interest is making the website available under its own
+        domain. More information: {ext(LINKS.namecheapPrivacy, "Namecheap's privacy policy")}.
+      </p>
 
-• Right to information (Art. 15 GDPR): You have the right to know whether we process data about you, for what purpose, in what categories, to whom it is disclosed, how long it is stored and further information.
-• Right to rectification (Art. 16 GDPR): You have the right to rectification – we must correct data if you find errors.
-• Right to erasure (Art. 17 GDPR): You have the right to erasure ('right to be forgotten'), which specifically means that you can request the deletion of your data.
-• Right to restriction of processing (Art. 18 GDPR): We may store the data but not use it further.
-• Right to data portability (Art. 20 GDPR): We must provide you with your data in a common format upon request.
-• Right to object (Art. 21 GDPR): You can object to the processing of your data. If processing is based on legitimate interests or public interest, you can object. For direct marketing or profiling, you can object at any time.
-• Right not to be subject to automated decisions (Art. 22 GDPR): You may have the right not to be subject to a decision based solely on automated processing (e.g. profiling).
-• Right to lodge a complaint (Art. 77 GDPR): You have the right to complain to the data protection authority if you believe that the processing of your data violates the GDPR.
+      <h2>4. Language preference</h2>
+      <p>
+        When you switch the language, the website stores your choice ("de" or "en") in your browser's local storage
+        under the key "language". The value never leaves your device and is not sent to me or anyone else. You can
+        delete it at any time in your browser settings.
+      </p>
+      <p>
+        Storing it is strictly necessary for the function you requested and therefore permitted without consent
+        under § 25(2) no. 2 TDDDG.
+      </p>
 
-In short: You have rights – don't hesitate to contact the responsible party listed above!
+      <h2>5. Contact by email</h2>
+      <p>
+        If you email me, I process your email address, your name if you provide it, and the content of your message
+        in order to reply.
+      </p>
+      <p>
+        Legal basis is Art. 6(1)(f) GDPR (legitimate interest in answering enquiries). If the enquiry concerns a
+        possible employment or contractual relationship, the legal basis is Art. 6(1)(b) GDPR. I delete messages once
+        the enquiry has been dealt with and no statutory retention obligations apply.
+      </p>
+      <p>
+        My mailbox is provided by Google (for users in Europe: Google Ireland Limited, Gordon House, Barrow Street,
+        Dublin 4, Ireland), so emails are stored on Google servers, including in the USA. Google LLC is certified
+        under the EU-U.S. Data Privacy Framework. More information: {ext(LINKS.googlePrivacy, "Google's privacy policy")}.
+      </p>
 
-Competent supervisory authority for Saxony-Anhalt:
-State Commissioner for Data Protection: Albert Cohaus (V.i.A.)
-Address: Leiterstraße 9, 39104 Magdeburg
-Phone: 03 91/818 03-0
-Email: poststelle@lfd.sachsen-anhalt.de
-Website: https://datenschutz.sachsen-anhalt.de/datenschutz-in-sachsen-anhalt/`,
-  },
-  {
-    titleDe: 'Datenweitergabe in Drittländer',
-    titleEn: 'Data Transfer to Third Countries',
-    contentDe: `Wir übermitteln oder verarbeiten Daten nur dann in Länder außerhalb der EU (Drittländer), wenn Sie dieser Verarbeitung zustimmen, dies gesetzlich vorgeschrieben oder vertraglich notwendig ist und in jedem Fall nur soweit dies generell erlaubt ist. Ihre Einwilligung ist in den meisten Fällen der wichtigste Grund, warum wir Daten in Drittländern verarbeiten lassen.
+      <h2>6. Links to other websites</h2>
+      <p>
+        This website links to GitHub, LinkedIn and Linktree. No data is sent to these providers unless you click a link. From
+        then on, the provider's own privacy policy applies.
+      </p>
 
-Wir weisen ausdrücklich darauf hin, dass nach Ansicht des Europäischen Gerichtshofs derzeit kein angemessenes Schutzniveau für den Datentransfer in die USA besteht. Die Datenverarbeitung durch US-Dienste (etwa Google Analytics) kann dazu führen, dass Daten nicht anonym verarbeitet und gespeichert werden. Außerdem können US-Regierungsbehörden Zugriff auf einzelne Daten haben. Es kann auch passieren, dass erhobene Daten mit Daten aus anderen Diensten desselben Anbieters zusammengeführt werden, wenn Sie ein entsprechendes Nutzerkonto haben.`,
-    contentEn: `We only transfer or process data to countries outside the EU (third countries) if you consent to this processing, it is legally required or contractually necessary, and in any case only to the extent that it is generally permitted. Your consent is in most cases the most important reason why we have data processed in third countries.
+      <h2>7. Your rights</h2>
+      <p>You have the following rights regarding your personal data:</p>
+      <ul>
+        <li>access (Art. 15 GDPR)</li>
+        <li>rectification (Art. 16 GDPR)</li>
+        <li>erasure (Art. 17 GDPR)</li>
+        <li>restriction of processing (Art. 18 GDPR)</li>
+        <li>data portability (Art. 20 GDPR)</li>
+      </ul>
+      <p>
+        An informal email to <Email /> is enough.
+      </p>
 
-We expressly point out that according to the European Court of Justice, there is currently no adequate level of protection for data transfer to the USA. Data processing by US services (such as Google Analytics) may result in data not being processed and stored anonymously. Furthermore, US government authorities may be able to access individual data. It may also happen that collected data is linked with data from other services of the same provider if you have a corresponding user account.`,
-  },
-  {
-    titleDe: 'Sicherheit der Datenverarbeitung',
-    titleEn: 'Security of Data Processing',
-    contentDe: `Zum Schutz personenbezogener Daten haben wir sowohl technische als auch organisatorische Maßnahmen umgesetzt. Wo es möglich ist, verschlüsseln oder pseudonymisieren wir personenbezogene Daten. Damit machen wir es im Rahmen unserer Möglichkeiten so schwer wie möglich, dass Dritte aus unseren Daten auf persönliche Informationen schließen können.
+      <h3>Right to object (Art. 21 GDPR)</h3>
+      <p>
+        <strong>
+          Where I process data on the basis of Art. 6(1)(f) GDPR, you may object to this processing at any time on
+          grounds relating to your particular situation.
+        </strong>{' '}
+        I will then stop processing the data unless I can demonstrate compelling legitimate grounds that override
+        your interests, or the processing serves the establishment, exercise or defence of legal claims.
+      </p>
 
-Art. 25 DSGVO spricht von „Datenschutz durch Technikgestaltung und durch datenschutzfreundliche Voreinstellungen" und meint damit, dass man sowohl bei Software (z.B. Formulare) als auch Hardware (z.B. Zugang zum Serverraum) immer an Sicherheit denkt und entsprechende Maßnahmen setzt.`,
-    contentEn: `To protect personal data, we have implemented both technical and organizational measures. Where possible, we encrypt or pseudonymize personal data. This makes it as difficult as possible within our capabilities for third parties to infer personal information from our data.
+      <h3>Right to lodge a complaint (Art. 77 GDPR)</h3>
+      <p>
+        You can lodge a complaint with a data protection supervisory authority, in particular in the member state of
+        your habitual residence, place of work or the alleged infringement. The authority responsible for me is:
+      </p>
+      <address>
+        Landesbeauftragte für den Datenschutz Sachsen-Anhalt
+        <br />
+        Otto-von-Guericke-Straße 34a
+        <br />
+        39104 Magdeburg, Germany
+        <br />
+        {ext(LINKS.authority)}
+      </address>
 
-Art. 25 GDPR refers to "data protection by design and by default" and means that one always thinks about security for both software (e.g., forms) and hardware (e.g., access to the server room) and implements appropriate measures.`,
-  },
-  {
-    titleDe: 'TLS-Verschlüsselung mit https',
-    titleEn: 'TLS Encryption with https',
-    contentDe: `TLS, Verschlüsselung und https klingen sehr technisch und sind es auch. Wir verwenden HTTPS (das Hypertext Transfer Protocol Secure) um Daten abhörsicher im Internet zu übertragen. Dies bedeutet, dass die komplette Übertragung aller Daten von Ihrem Browser zu unserem Webserver gesichert ist – niemand kann „mithören".
+      <h2>8. No automated decision-making</h2>
+      <p>
+        No automated decision-making, including profiling, within the meaning of Art. 22 GDPR takes place. You are
+        not legally or contractually obliged to provide me with personal data.
+      </p>
 
-Damit haben wir eine zusätzliche Sicherheitsschicht eingeführt und erfüllen Datenschutz durch Technikgestaltung (Artikel 25 Absatz 1 DSGVO). Durch den Einsatz von TLS (Transport Layer Security), einem Verschlüsselungsprotokoll zur sicheren Datenübertragung im Internet, können wir den Schutz vertraulicher Daten sicherstellen.
-Sie erkennen die Benutzung dieser Absicherung der Datenübertragung am kleinen Schlosssymbol links oben im Browser und der Verwendung des Schemas https als Teil unserer Internetadresse.`,
-    contentEn: `TLS, encryption and https sound very technical and they are. We use HTTPS (the Hypertext Transfer Protocol Secure) to transfer data securely over the Internet. This means that the complete transfer of all data from your browser to our web server is secured - nobody can "eavesdrop".
-
-With this, we have introduced an additional security layer and fulfill data protection by design (Article 25 Paragraph 1 GDPR). Through the use of TLS (Transport Layer Security), an encryption protocol for secure data transmission on the Internet, we can ensure the protection of confidential data.
-You can recognize the use of this data transfer security by the small lock symbol in the top left of the browser and the use of the https scheme as part of our internet address.`,
-  },
-  {
-    titleDe: 'Webhosting',
-    titleEn: 'Webhosting',
-    contentDe: `Kurzzusammenfassung:
-• Betroffene: Websitebesucher
-• Zweck: professionelles Hosting der Website und Absicherung des Betriebs
-• Verarbeitete Daten: IP-Adresse, Zeitpunkt des Websitebesuchs, verwendeter Browser u.a.
-• Speicherdauer: abhängig vom jeweiligen Anbieter, i.d.R. 2 Wochen
-• Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Berechtigte Interessen)
-
-Wenn Sie Websites besuchen, werden automatisch Informationen – auch personenbezogene Daten – erstellt und gespeichert. Ihr Browser muss sich mit einem Webserver verbinden, auf dem der Code der Website gespeichert ist. Beim Verbinden und bei der Datenübertragung werden automatisch folgende Daten verarbeitet:
-
-• die vollständige Internetadresse (URL) der aufgerufenen Webseite
-• Browser und Browserversion (z.B. Chrome 87)
-• das verwendete Betriebssystem (z.B. Windows 10)
-• die Adresse (URL) der zuvor besuchten Seite (Referrer URL)
-• Hostname und IP-Adresse des Geräts, von dem aus zugegriffen wird
-• Datum und Uhrzeit
-• in Dateien, den sogenannten Webserver-Logfiles
-
-Diese Daten werden in der Regel für ca. zwei Wochen gespeichert und dann automatisch gelöscht. Wir geben diese Daten nicht weiter, können aber nicht ausschließen, dass diese Daten beim Vorliegen von rechtswidrigem Verhalten von Behörden eingesehen werden.
-
-Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigte Interessen), da die Nutzung professionellen Hostings notwendig ist, um das Unternehmen sicher und benutzerfreundlich im Internet zu präsentieren und Angriffe und Ansprüche von dort verfolgen zu können.`,
-    contentEn: `Summary:
-• Affected parties: Website visitors
-• Purpose: professional hosting of the website and securing operations
-• Processed data: IP address, time of website visit, browser used and other data
-• Storage duration: depends on the respective provider, but usually 2 weeks
-• Legal basis: Art. 6 para. 1 lit. f GDPR (Legitimate interests)
-
-When you visit websites, certain information - including personal data - is automatically created and stored. Your browser needs to connect to a web server where the website's code is stored. When connecting and during data transfer, the following data is automatically processed:
-
-• the complete internet address (URL) of the accessed website
-• browser and browser version (e.g. Chrome 87)
-• the operating system used (e.g. Windows 10)
-• the address (URL) of the previously visited page (referrer URL)
-• hostname and IP address of the device from which access is made
-• date and time
-• in files, the so-called web server log files
-
-This data is generally stored for two weeks and then automatically deleted. We do not pass on this data, but cannot exclude that this data may be accessed by authorities in the event of illegal behavior.
-
-Legal basis: Art. 6 para. 1 lit. f GDPR (legitimate interests), as the use of professional hosting with a provider is necessary to present the company on the internet securely and user-friendly and to be able to pursue attacks and claims from there if necessary.`,
-  },
-  {
-    titleDe: 'GitHub Pages Datenschutzerklärung',
-    titleEn: 'GitHub Pages Privacy Policy',
-    contentDe: `Wir verwenden den Webhosting-Dienst GitHub Pages. Anbieter ist das amerikanische Unternehmen GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA.
-
-GitHub verarbeitet Daten u.a. auch in den USA. Wir weisen darauf hin, dass nach Ansicht des Europäischen Gerichtshofs derzeit kein angemessenes Schutzniveau für den Datentransfer in die USA besteht. Dies kann mit verschiedenen Risiken für die Rechtmäßigkeit und Sicherheit der Datenverarbeitung einhergehen.
-
-Als Grundlage der Datenverarbeitung verwendet GitHub sogenannte Standardvertragsklauseln (= Art. 46 Abs. 2 und 3 DSGVO). Diese sollen sicherstellen, dass Ihre Daten auch bei einer Übertragung in Drittländer (wie die USA) europäischen Datenschutzstandards entsprechen.
-
-Die GitHub Datenverarbeitungsbedingungen (Data Protection Agreement) finden Sie unter https://docs.github.com/en/site-policy/privacy-policies/github-data-protection-agreement
-
-Mehr über die Daten, die durch die Verwendung von GitHub verarbeitet werden, erfahren Sie in der Datenschutzerklärung unter https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement`,
-    contentEn: `We use the web hosting service GitHub Pages. The provider is the American company GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA.
-
-GitHub processes your data, among other things, also in the USA. We would like to point out that, in the opinion of the European Court of Justice, there is currently no adequate level of protection for data transfer to the USA. This can go hand in hand with various risks for the lawfulness and security of data processing.
-
-As a basis for data processing, GitHub uses so-called standard contractual clauses (= Art. 46 Para. 2 and 3 GDPR). These are intended to ensure that your data also meets European data protection standards when transferred to third countries (such as the USA) and stored there.
-
-The GitHub data processing terms (Data Protection Agreement) can be found at https://docs.github.com/en/site-policy/privacy-policies/github-data-protection-agreement
-
-Learn more about the data processed by using GitHub in the privacy policy at https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement`,
-  },
-  {
-    titleDe: 'Namecheap Datenschutzerklärung',
-    titleEn: 'Namecheap Privacy Policy',
-    contentDe: `Wir verwenden den Webhosting-Dienst Namecheap. Anbieter ist das amerikanische Unternehmen Namecheap Inc., 4600 East Washington Street Suite 305, Phoenix, AZ 85034, USA.
-
-Namecheap verarbeitet Daten u.a. auch in den USA. Wir weisen darauf hin, dass nach Ansicht des Europäischen Gerichtshofs derzeit kein angemessenes Schutzniveau für den Datentransfer in die USA besteht. Dies kann mit verschiedenen Risiken für die Rechtmäßigkeit und Sicherheit der Datenverarbeitung einhergehen.
-
-Als Grundlage der Datenverarbeitung verwendet Namecheap sogenannte Standardvertragsklauseln (= Art. 46 Abs. 2 und 3 DSGVO). Diese sollen sicherstellen, dass Ihre Daten auch bei einer Übertragung in Drittländer europäischen Datenschutzstandards entsprechen.
-
-Die Namecheap Datenverarbeitungsbedingungen (Data Processing Addendum) finden Sie unter https://www.namecheap.com/legal/universal/data-processing-addendum/
-
-Mehr über die Daten, die durch die Verwendung von Namecheap verarbeitet werden, erfahren Sie in der Datenschutzerklärung unter https://www.namecheap.com/legal/general/privacy-policy/`,
-    contentEn: `We use the web hosting service Namecheap. The provider is the American company Namecheap Inc., 4600 East Washington Street Suite 305, Phoenix, AZ 85034, USA.
-
-Namecheap processes your data, among other things, also in the USA. We would like to point out that, in the opinion of the European Court of Justice, there is currently no adequate level of protection for data transfer to the USA. This can go hand in hand with various risks for the lawfulness and security of data processing.
-
-As a basis for data processing, Namecheap uses so-called standard contractual clauses (= Art. 46 Para. 2 and 3 GDPR). These are intended to ensure that your data also meets European data protection standards when transferred to third countries and stored there.
-
-The Namecheap data processing terms (Data Processing Addendum) can be found at https://www.namecheap.com/legal/universal/data-processing-addendum/
-
-Learn more about the data processed by using Namecheap in the privacy policy at https://www.namecheap.com/legal/general/privacy-policy/`,
-  },
-]
+      <p>
+        Provider details are in the <Link to="/imprint">legal notice</Link>.
+      </p>
+    </>
+  )
+}
 
 export function DataSec() {
   const { language } = useLanguage()
-  useEffect(() => { window.scrollTo(0, 0) }, [])
   const de = language === 'de'
 
-  const formatContent = (text: string) =>
-    text.split('\n').map((line, i) => {
-      const urlMatch = line.match(/(https?:\/\/[^\s]+)/)
-      if (urlMatch) {
-        const url = urlMatch[0]
-        const [before, after] = line.split(url)
-        return <span key={i}>{before}<a href={url} target="_blank" rel="noreferrer" className="text-accent-2 hover:text-white transition-colors underline underline-offset-2 break-all">{url}</a>{after}<br/></span>
-      }
-      return <span key={i}>{line}<br/></span>
-    })
-
   return (
-    <div className="min-h-screen bg-bg">
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] pointer-events-none"
-        style={{ background:'radial-gradient(ellipse at 50% 0%, rgba(123,108,255,0.07), transparent 70%)' }} />
-      <div className="relative z-10 max-w-2xl mx-auto px-5 sm:px-8 py-24 md:py-32">
-        <Link to="/" className="inline-flex items-center gap-2 text-white/35 hover:text-white text-sm mb-12 no-underline transition-colors group">
-          <svg width="16" height="16" fill="none" className="group-hover:-translate-x-0.5 transition-transform">
-            <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          {de ? 'Zurück zur Startseite' : 'Back to homepage'}
-        </Link>
-        <div className="mb-12">
-          <p className="text-xs tracking-[0.15em] uppercase text-accent font-semibold mb-3">Legal</p>
-          <h1 className="font-display font-extrabold text-4xl md:text-5xl tracking-[-0.03em] text-white">
-            {de ? 'Datenschutzerklärung' : 'Privacy Policy'}
-          </h1>
-          <p className="text-white/35 text-sm mt-3">{de ? 'Zuletzt aktualisiert: 19.03.2026' : 'Last updated: 19.03.2026'}</p>
-        </div>
-        <div className="space-y-4">
-          {SECTIONS.map((s, i) => (
-            <div key={i} className="rounded-2xl p-7" style={{ background:'#1c1c26', border:'1px solid var(--border)' }}>
-              <h2 className="font-display font-bold text-base text-white mb-3">{de ? s.titleDe : s.titleEn}</h2>
-              <p className="text-white/50 font-light leading-relaxed text-[0.9rem]">
-                {formatContent(de ? s.contentDe : s.contentEn)}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 rounded-2xl p-6 text-center" style={{ background:'rgba(123,108,255,0.06)', border:'1px solid rgba(123,108,255,0.15)' }}>
-          <p className="text-white/40 text-sm font-light">
-            {de ? 'Fragen zum Datenschutz? ' : 'Questions about privacy? '}
-            <a href="mailto:TomHelling.DevTech@gmail.com" className="text-accent-2 hover:text-white transition-colors underline underline-offset-2">
-              TomHelling.DevTech@gmail.com
-            </a>
-          </p>
-        </div>
-      </div>
-    </div>
+    <LegalPage title={de ? 'Datenschutzerklärung' : 'Privacy policy'} updated={UPDATED[language]}>
+      {de ? <PrivacyDe /> : <PrivacyEn />}
+    </LegalPage>
   )
 }
