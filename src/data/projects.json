@@ -1,0 +1,559 @@
+{
+  "projects": [
+    {
+      "repo": "docdrift",
+      "show": true,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "Docdrift",
+        "description": "Hält die Projektdokumentation automatisch synchron zum Code. Ein lokales LLM (Ollama oder LM Studio) schreibt bei jedem Push technische Notizen in Obsidian, nach jedem Merge entsteht ein Pull Request mit aktualisierter Produktdokumentation. Stabil (Version 1.0), wird weiterentwickelt."
+      },
+      "en": {
+        "title": "Docdrift",
+        "description": "Keeps project documentation in sync with the code. A local LLM (Ollama or LM Studio) writes technical notes to Obsidian on every push, and every merge produces a pull request with updated product docs. Stable (version 1.0), actively developed."
+      }
+    },
+    {
+      "repo": "LLM-Prompt-Evaluator-Pipeline",
+      "show": true,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "LLM Prompt Evaluator",
+        "description": "Vergleicht Prompt-Versionen statt Modelle: Modell, Temperatur, Testdaten und Bewertung bleiben fest, nur der Prompt ändert sich. Bewertet wird unter anderem per LLM-as-a-Judge, dessen Verlässlichkeit vorher kalibriert wird. Kurztest bei jedem Pull Request, vollständiger Lauf nach dem Merge."
+      },
+      "en": {
+        "title": "LLM Prompt Evaluator",
+        "description": "Compares prompt versions, not models: model, temperature, test data and grading stay fixed, only the prompt changes. Grading includes an LLM-as-a-judge whose reliability is calibrated first. A smoke run on every pull request, a full run after merge."
+      }
+    },
+    {
+      "repo": "LocalRAGPipelineModular",
+      "show": true,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "Lokale RAG-Pipeline",
+        "description": "Modulare RAG-Pipeline, die vollständig lokal läuft: Dokumente werden mit austauschbaren Strategien zerlegt, in ChromaDB gespeichert, abgerufen und neu gewichtet (Reranking). Jede Stufe lässt sich einzeln konfigurieren und ersetzen."
+      },
+      "en": {
+        "title": "Local RAG pipeline",
+        "description": "Modular RAG pipeline that runs entirely locally: documents are chunked with interchangeable strategies, stored in ChromaDB, retrieved and reranked. Each stage can be configured and replaced on its own."
+      }
+    },
+    {
+      "repo": "Agentic-Scraper",
+      "show": true,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "Agentic Scraper",
+        "description": "Lokaler KI-Agent, der Webseiten, YouTube-Videos, PDFs und RSS-Feeds selbstständig durchsucht und zusammenfasst. Ein ReAct-Agent mit LangGraph entscheidet, welche Werkzeuge er braucht; gesucht wird über SearXNG, das Modell läuft über Ollama. Keine Cloud, keine API-Schlüssel."
+      },
+      "en": {
+        "title": "Agentic Scraper",
+        "description": "Local AI agent that searches and summarises websites, YouTube videos, PDFs and RSS feeds on its own. A ReAct agent built with LangGraph decides which tools to use; search runs through SearXNG and the model through Ollama. No cloud, no API keys."
+      }
+    },
+    {
+      "repo": "AI-Engineering-Around-The-Model",
+      "show": true,
+      "tags": [
+        "ai"
+      ],
+      "de": {
+        "title": "AI Engineering – Kompetenzmodell",
+        "description": "Mein Modell der Rolle AI Engineer: Ein Sprachmodell aufzurufen ist leicht, die eigentliche Arbeit liegt im System darum. Sieben Bausteine, von Context Engineering und RAG bis zu dem, was ein System vertrauenswürdig macht, alle mit Daten als gemeinsamer Grundlage. Ein Leitfaden, keine Software."
+      },
+      "en": {
+        "title": "AI Engineering – competency model",
+        "description": "My model of the AI engineer role: calling a language model is easy, the real work is the system around it. Seven building blocks, from context engineering and RAG to what makes a system trustworthy, all drawing on data. A guide, not software."
+      }
+    },
+    {
+      "repo": "AI-Agent-For-BC",
+      "show": true,
+      "tags": [
+        "al",
+        "ai"
+      ],
+      "de": {
+        "title": "KI-Agent für Business Central",
+        "description": "Bindet KI-Dienste (GitHub Copilot, Ollama, OpenRouter) über AL-Interfaces an Microsoft Dynamics 365 Business Central an. Nutzer chatten direkt in Business Central und wechseln dabei zwischen den Modellen; weitere Anbieter lassen sich über das Interface ergänzen."
+      },
+      "en": {
+        "title": "AI Agent for Business Central",
+        "description": "Connects AI services (GitHub Copilot, Ollama, OpenRouter) to Microsoft Dynamics 365 Business Central through AL interfaces. Users chat inside Business Central and switch between models; further providers can be added through the interface."
+      }
+    },
+    {
+      "repo": "AI-Advisor",
+      "show": true,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "KI-Berater für ERP-Systeme",
+        "description": "Hilft Unternehmen, ein passendes ERP-System zu finden: Ein Fragebogen mit zehn Schritten erfasst die Anforderungen, ein LLM über OpenRouter wertet sie aus und gibt eine Empfehlung. Frühes Stadium, Fragenkatalog und Beispielsysteme sind ein Konzeptnachweis."
+      },
+      "en": {
+        "title": "AI advisor for ERP systems",
+        "description": "Helps companies find a suitable ERP system: a ten-step questionnaire captures the requirements, and an LLM via OpenRouter evaluates them and makes a recommendation. Early stage; the question catalogue and sample systems are a proof of concept."
+      }
+    },
+    {
+      "repo": "AI-Code-Reviewer",
+      "show": true,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "AI Code Reviewer",
+        "description": "GitHub-Actions-Workflow, der jeden Pull Request automatisch mit Claude prüft. Lässt sich in drei Schritten in ein bestehendes Repository übernehmen; welche Nutzer ein Review auslösen dürfen, ist einstellbar."
+      },
+      "en": {
+        "title": "AI Code Reviewer",
+        "description": "GitHub Actions workflow that automatically reviews every pull request with Claude. Can be added to an existing repository in three steps; which users may trigger a review is configurable."
+      }
+    },
+    {
+      "repo": "ExoFinder",
+      "show": true,
+      "tags": [
+        "typescript"
+      ],
+      "de": {
+        "title": "ExoFinder",
+        "description": "Alle bekannten Exoplaneten an einem Ort: Suche mit Tippfehler-Toleranz, eine Liste aller Planeten nach Name oder Entdeckungsjahr, jeder Planet in 3D und ein Flug durch die Milchstraße, um sie zu besuchen."
+      },
+      "en": {
+        "title": "ExoFinder",
+        "description": "Every known exoplanet in one place: typo-tolerant search, a list of all planets by name or discovery year, each planet in 3D and a flight through the Milky Way to visit them."
+      }
+    },
+    {
+      "repo": "Custom-AI-Agent",
+      "show": true,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "Anti-AI Agent",
+        "description": "Ein absichtlich wenig hilfreicher KI-Agent: Über die OpenRouter-API antwortet er sarkastisch, missversteht Anweisungen und macht Aufgaben schwerer statt leichter. Ein Experiment zu Prompt-Design und Agentenverhalten, als Python-Skript und Jupyter Notebook."
+      },
+      "en": {
+        "title": "Anti-AI Agent",
+        "description": "A deliberately unhelpful AI agent: via the OpenRouter API it answers sarcastically, misreads instructions and makes tasks harder instead of easier. An experiment in prompt design and agent behaviour, as a Python script and a Jupyter notebook."
+      }
+    },
+    {
+      "repo": "Project-Website",
+      "show": true,
+      "tags": [
+        "react",
+        "typescript",
+        "tailwind",
+        "vite"
+      ],
+      "de": {
+        "title": "Portfolio-Website",
+        "description": "Neue Portfolio-Website, die meine Projekte als Softwareentwickler präsentiert. Erstellt mit React und Tailwind CSS."
+      },
+      "en": {
+        "title": "Portfolio website",
+        "description": "New portfolio website showcasing my projects as a software developer. Built with React and Tailwind CSS."
+      }
+    },
+    {
+      "repo": "BC-Address-Formatter",
+      "show": false,
+      "tags": [
+        "al"
+      ],
+      "de": {
+        "title": "BC Address Formatter",
+        "description": "Einheitliche Formatierung und Prüfung von Adressen in Microsoft Dynamics 365 Business Central, mit Freigabe-Workflow, Protokoll und erweiterbaren Anbietern."
+      },
+      "en": {
+        "title": "BC Address Formatter",
+        "description": "Uniform address formatting and validation in Microsoft Dynamics 365 Business Central, with an approval workflow, audit log and extensible providers."
+      }
+    },
+    {
+      "repo": "Default-Projects",
+      "show": false,
+      "tags": [
+        "typescript"
+      ],
+      "de": {
+        "title": "Default Projects",
+        "description": "VS-Code-Erweiterung, mit der Sie eigene Projektvorlagen einmal anlegen und daraus neue Projekte mit fertiger Ordner- und Dateistruktur erzeugen."
+      },
+      "en": {
+        "title": "Default Projects",
+        "description": "VS Code extension for defining your own project templates once and creating new projects with a ready folder and file structure from them."
+      }
+    },
+    {
+      "repo": "Local-AI-Coding-Starting-Guide",
+      "show": false,
+      "tags": [
+        "ai"
+      ],
+      "de": {
+        "title": "Local AI Coding – Einstieg",
+        "description": "Einstieg in lokales Programmieren mit KI: Ollama und LM Studio als Modell-Backend, Claude Code und Hermes Agent als Agenten-Schicht, mit Anleitungen zur Einrichtung."
+      },
+      "en": {
+        "title": "Local AI coding – getting started",
+        "description": "Getting started with local AI coding: Ollama and LM Studio as the model backend, Claude Code and Hermes Agent as the agent layer, with setup guides."
+      }
+    },
+    {
+      "repo": "Robert-Assistent",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Robert Assistent",
+        "description": "Treffen Sie Robert, Ihren hilfsbereiten Assistenten mit einer Vielzahl von Tools, einschließlich einer Galerie, einem Musikplayer und mehr. Er ist nicht nur in der Lage, Sie mit Witzen zu unterhalten, sondern verfügt auch über ein eingebautes Hilfemenü."
+      },
+      "en": {
+        "title": "Robert Assistant",
+        "description": "Meet Robert, your helpful assistant with a wide range of tools, including a gallery, a music player, and more. He's not only capable of entertaining you with jokes but also comes with a built-in help menu."
+      }
+    },
+    {
+      "repo": "Colourchanger",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Colour Changer",
+        "description": "Dieses Programm ermöglicht es Ihnen, mit verschiedenen Farben für GUIs zu experimentieren. Sie können hexadezimale Werte eingeben oder aus einer Reihe von Farbnamen wählen."
+      },
+      "en": {
+        "title": "Colour Changer",
+        "description": "This program allows you to experiment with various colors for GUIs. You can input hexadecimal values or choose from a range of color names."
+      }
+    },
+    {
+      "repo": "Unilexika",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Unilexika",
+        "description": "Dient als kleines Notizbuch zum Speichern und Lesen von Textdateien."
+      },
+      "en": {
+        "title": "Unilexika",
+        "description": "Serves as a small notebook for storing and reading text files."
+      }
+    },
+    {
+      "repo": "Updated-Unilexika",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Aktualisiertes Unilexika",
+        "description": "Die aktualisierte Version ermöglicht jetzt das Bearbeiten bestehender Einträge, nicht nur das Lesen."
+      },
+      "en": {
+        "title": "Updated Unilexika",
+        "description": "The updated version now allows editing existing entries, not just reading them."
+      }
+    },
+    {
+      "repo": "Listenapp",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "List App",
+        "description": "Diese App ist für Benutzer gedacht, die schnellen und kostenlosen Zugang zu Websites suchen, auf denen sie Bücher kostenlos herunterladen können. Allerdings müssen die 'Entwickleroptionen' für die Installation aktiviert sein."
+      },
+      "en": {
+        "title": "List App",
+        "description": "This app is designed for users who seek quick and free access to websites where they can download books for free. However, 'Developer Options' must be enabled for the installation."
+      }
+    },
+    {
+      "repo": "Link-App",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Link App",
+        "description": "Mit dieser App können Sie Links speichern, löschen und optional bearbeiten. Letztendlich dient die App dem Zweck, Websites einfach zu speichern und darauf zuzugreifen."
+      },
+      "en": {
+        "title": "Link App",
+        "description": "Using this app, you can store, delete, and optionally edit links. Ultimately, the app serves the purpose of easily saving and accessing websites."
+      }
+    },
+    {
+      "repo": "Pen-and-Paper",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Pen and Paper Storage System",
+        "description": "Diese Anwendung ist exklusiv für Windows und ermöglicht es Benutzern, Daten über Charaktere und Geschichten mit dem JSON-Speichersystem zu erstellen, zu bearbeiten und zu löschen."
+      },
+      "en": {
+        "title": "Pen and Paper Storage System",
+        "description": "This application is exclusive to Windows and allows users to create, edit, and delete data about characters and stories using the JSON storage system."
+      }
+    },
+    {
+      "repo": "Portfolio",
+      "show": false,
+      "tags": [
+        "html"
+      ],
+      "de": {
+        "title": "Portfolio Website",
+        "description": "Meine alte (und erste) Website als Prototyp. Erstellt, um alle Projekte besser organisiert und prägnant zu präsentieren."
+      },
+      "en": {
+        "title": "Portfolio Website",
+        "description": "My old (and first) website as a prototype. Created to showcase all projects in a better organized and concise manner."
+      }
+    },
+    {
+      "repo": "Arrays",
+      "show": false,
+      "tags": [
+        "java"
+      ],
+      "de": {
+        "title": "Array Project",
+        "description": "Dieses Projekt ist ein beispielhaftes Programm, das zeigen soll, wie Elemente in Arrays mit Dimensionen von 1 bis 3 im Allgemeinen gelesen, gelöscht und modifiziert werden."
+      },
+      "en": {
+        "title": "Array Project",
+        "description": "This project is an exemplary program aimed at illustrating how elements in arrays, with dimensions ranging from 1 to 3, are read, deleted, and modified in general."
+      }
+    },
+    {
+      "repo": "IC-Autodocker",
+      "show": false,
+      "tags": [
+        "python",
+        "docker"
+      ],
+      "de": {
+        "title": "IC-Autodocker",
+        "description": "Ein interaktives Docker-Explorationstool, um spielerisch alle Funktionalitäten zu erkunden und zu experimentieren."
+      },
+      "en": {
+        "title": "IC-Autodocker",
+        "description": "An interactive Docker exploration tool to playfully approach and experiment with all functionalities."
+      }
+    },
+    {
+      "repo": "IC-Autodocker-Python-Package",
+      "show": false,
+      "tags": [
+        "python",
+        "docker"
+      ],
+      "de": {
+        "title": "IC-Autodocker Python Package",
+        "description": "Vollständiges Python-Paket von IC-Autodocker, ohne GUI."
+      },
+      "en": {
+        "title": "IC-Autodocker Python Package",
+        "description": "Full-featured Python package of IC-Autodocker, excluding the GUI."
+      }
+    },
+    {
+      "repo": "gradecalculator",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Grade Calculator",
+        "description": "Berechnen Sie Ihren Universitätsnotendurchschnitt mit diesem kleinen Programm mit grafischer Benutzeroberfläche."
+      },
+      "en": {
+        "title": "Grade Calculator",
+        "description": "Calculate your university grade point average with this small program featuring a graphical user interface."
+      }
+    },
+    {
+      "repo": "Python-Course",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Python 3 Kurs",
+        "description": "Ein selbst erstellter Python 3-Kurs zum Erlernen der Grundlagen der Programmiersprache und zum Beherrschen verwandter Konzepte."
+      },
+      "en": {
+        "title": "Python 3 Course",
+        "description": "A self-created Python 3 course for learning the fundamentals of the programming language and mastering related concepts."
+      }
+    },
+    {
+      "repo": "ImageGenerator",
+      "show": false,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "API Picture Generator",
+        "description": "Generiert Bilder mit einer API. Für ein verbessertes Benutzererlebnis wurde eine grafische Benutzeroberfläche mit PyQT5 erstellt."
+      },
+      "en": {
+        "title": "API Picture Generator",
+        "description": "Generates images using an API. For enhanced user experience, a graphical interface was created using PyQT5."
+      }
+    },
+    {
+      "repo": "ExampleLibrary",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "Example Library",
+        "description": "Dieses Projekt ist eine umfassende Code-Beispielbibliothek, die Java, Python, Ruby, C/C++ und Webentwicklung (HTML, CSS, JavaScript mit React) abdeckt."
+      },
+      "en": {
+        "title": "Example Library",
+        "description": "This project is a comprehensive code sample library covering Java, Python, Ruby, C/C++, and Web Development (HTML, CSS, JavaScript with React)."
+      }
+    },
+    {
+      "repo": "LearnProgramming",
+      "show": false,
+      "tags": [],
+      "de": {
+        "title": "Learn Programming",
+        "description": "Das Repository ist eine kuratierte Sammlung von Websites und Plattformen, die Tutorials, Kurse und Informationen anbieten, um Einzelpersonen beim Erlernen und Verbessern ihrer Programmierkenntnisse zu helfen."
+      },
+      "en": {
+        "title": "Learn Programming",
+        "description": "The repository is a curated collection of websites and platforms offering tutorials, courses, and information to help individuals learn and enhance their programming skills."
+      }
+    },
+    {
+      "repo": "SimpleAI-Chatbot",
+      "show": false,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "Simple AI Chat Bot",
+        "description": "Eine einfache lokale KI, die Ihre priorisierten Ordner scannt und eine Markdown-Dokumentationsdatei erstellt."
+      },
+      "en": {
+        "title": "Simple AI Chat Bot",
+        "description": "A simple local AI that scans your prioritized folders and creates a markdown documentation file."
+      }
+    },
+    {
+      "repo": "AI-API",
+      "show": false,
+      "tags": [
+        "python",
+        "ai"
+      ],
+      "de": {
+        "title": "AI API",
+        "description": "Ein Beispiel-API-Projekt für die Interaktion mit einem lokalen Modell, die Verwaltung von Modellen und die Handhabung der Autorisierung."
+      },
+      "en": {
+        "title": "AI API",
+        "description": "A sample API project for interacting with a local model, managing models, and handling authorization."
+      }
+    },
+    {
+      "repo": "Work-Time-Mgt",
+      "show": false,
+      "tags": [
+        "javascript"
+      ],
+      "de": {
+        "title": "Work Time Management",
+        "description": "Das Work Time Management-System ermöglicht es Unternehmen, Arbeitszeiten von Mitarbeitern effizient zu verfolgen, zu verwalten und zu analysieren, um Produktivität und Compliance zu gewährleisten."
+      },
+      "en": {
+        "title": "Work Time Management",
+        "description": "The Work Time Management system enables companies to efficiently track, manage, and analyze employee working hours, ensuring productivity and compliance."
+      }
+    },
+    {
+      "repo": "SendMailsLibrary",
+      "show": false,
+      "tags": [
+        "python"
+      ],
+      "de": {
+        "title": "E-Mail Bibliothek Python SMTP",
+        "description": "Eine Python-Bibliothek, die es ermöglicht, E-Mails über SMTP zu senden. Sie ist einfach zu bedienen und bietet eine Vielzahl von Funktionen."
+      },
+      "en": {
+        "title": "Email Library Python SMTP",
+        "description": "A Python library that allows sending emails via SMTP. It is easy to use and offers a variety of features."
+      }
+    },
+    {
+      "repo": "AI-Data-Creator",
+      "show": false,
+      "tags": [
+        "typescript",
+        "ai"
+      ],
+      "de": {
+        "title": "AI Data Creator",
+        "description": "Ein Tool zur Erstellung und Verwaltung von KI-Daten mit moderner Benutzeroberfläche und umfangreichen Funktionen."
+      },
+      "en": {
+        "title": "AI Data Creator",
+        "description": "A tool for creating and managing AI data with a modern interface and extensive features."
+      }
+    },
+    {
+      "repo": "GitHub-User-Dashboard",
+      "show": false,
+      "tags": [
+        "typescript"
+      ],
+      "de": {
+        "title": "GitHub User Dashboard",
+        "description": "Ein modernes, interaktives Dashboard zur Erkundung von GitHub-Profilen mit Stil und Statistiken. Perfekt für Entwickler, Recruiter und alle, die GitHub-Profile erkunden möchten."
+      },
+      "en": {
+        "title": "GitHub User Dashboard",
+        "description": "A modern, interactive dashboard for exploring GitHub profiles with style and stats. Perfect for developers, recruiters, and anyone looking to explore GitHub profiles."
+      }
+    }
+  ]
+}

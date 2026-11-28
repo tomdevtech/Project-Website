@@ -1,13 +1,30 @@
 name: Update Projects
 
+# Checks for new or deleted repositories and proposes the changes to
+# src/data/projects.json as a pull request. Nothing is deployed directly.
 on:
-  workflow_dispatch:         # Manuell auslösbar zum Testen
+  workflow_dispatch:
+    inputs:
+      show_new:
+        description: "Show new projects on the website right away"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write        # push the update branch
+  pull-requests: write   # open the pull request
+  models: read           # GitHub Models for the project texts
+
+concurrency:
+  group: update-projects
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 15
+    env:
+      BRANCH: automation/update-projects
 
     steps:
       - name: Checkout
@@ -16,39 +33,38 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
-      - name: Dependencies installieren
-        run: npm ci
-
-      - name: Prüfe auf neue Repos & aktualisiere Dateien
-        id: update
+      - name: Check repositories and update projects.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHOW_NEW: ${{ inputs.show_new }}
+        run: node scripts/update-projects.mjs
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node scripts/update-projects.mjs
-          if git diff --quiet src/translations/translations.ts src/components/ContentFrameBox.tsx; then
-            echo "changed=false" >> $GITHUB_OUTPUT
-          else
-            echo "changed=true" >> $GITHUB_OUTPUT
+          if git diff --quiet -- src/data/projects.json; then
+            echo "No changes – nothing to propose."
+            exit 0
           fi
-
-      - name: Commit geänderte Quelldateien
-        if: steps.update.outputs.changed == 'true'
-        run: |
           git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/translations/translations.ts src/components/ContentFrameBox.tsx
-          git commit -m "feat: neue Projekte automatisch hinzugefügt [skip ci]"
-          git push
-
-      - name: Website bauen & auf gh-pages deployen
-        if: steps.update.outputs.changed == 'true'
-        run: npm run build
-        
-      - name: Deploy auf gh-pages Branch
-        if: steps.update.outputs.changed == 'true'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add src/data/projects.json
+          git commit -m "chore: update project list from GitHub repositories"
+          git push --force origin "$BRANCH"
+          if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            echo "Pull request already open – branch updated."
+          else
+            {
+              echo "Automatic update of \`src/data/projects.json\`."
+              echo
+              cat update-summary.md
+              echo
+              echo "Please check the generated texts before merging. Texts come from GitHub Models and are based on the repository READMEs."
+            } > pr-body.md
+            gh pr create --base main --head "$BRANCH" \
+              --title "Update project list" --body-file pr-body.md
+          fi
