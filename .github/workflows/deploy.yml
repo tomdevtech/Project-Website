@@ -52,7 +52,7 @@ jobs:
           if find dist -name '*.map' | grep -q .; then echo "Source maps found in dist" && exit 1; fi
 
       - name: Upload build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: site
           path: dist
